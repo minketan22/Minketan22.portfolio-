@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minketan Tripathi | Freelance Web Developer & Automation Specialist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #22c55e;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; gap: 1rem; }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 1.25rem; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.78rem 1.35rem; border-radius: 999px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: 0.2s ease; }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-primary:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .btn-whatsapp { background: var(--accent); color: #052e16; }
+    .btn-whatsapp:hover { background: #4ade80; transform: translateY(-1px); }
+    .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    section { padding: 4.5rem 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 2.5rem; }
+    .section-head .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 0.6rem; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); }
+
+    /* 1. Hero */
+    .hero { padding: 5.5rem 0 4rem; text-align: center; }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); line-height: 1.12; margin-bottom: 1rem; letter-spacing: -0.03em; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 660px; margin: 0 auto 2rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-bottom: 2rem; }
+    .trust-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; color: var(--muted); font-size: 0.9rem; }
+    .badge { padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+
+    /* 2. Case Studies */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 600; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #0f172a; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .tag { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card .meta { margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+
+    /* 3. Services & Packages */
+    .price { font-size: 1.75rem; font-weight: 800; color: var(--text); }
+    .features { list-style: none; display: grid; gap: 0.45rem; color: var(--muted); font-size: 0.95rem; }
+    .features li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .card.featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+    /* 4. Process */
+    .step-num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(56, 189, 248, 0.16); color: var(--primary); font-weight: 800; }
+
+    /* 5. Testimonials */
+    .quote { font-style: italic; color: var(--text); }
+    .author { font-size: 0.9rem; color: var(--muted); }
+
+    /* 6. About */
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center; }
+    .about-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+    /* 7. Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    form { display: grid; gap: 0.95rem; }
+    input, textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+    input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .contact-info { display: grid; gap: 0.9rem; color: var(--muted); }
+    .contact-info strong { color: var(--text); display: block; }
+    footer { border-top: 1px solid var(--border); padding: 1.8rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; place-items: center; padding: 1rem; z-index: 100; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(560px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 0.9rem; }
+    .modal-close { justify-self: end; background: transparent; border: 0; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Minketan<span>.dev</span></a>
+        <div class="nav-links">
+          <a href="#work">Case Studies</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="https://wa.me/917858913382?text=Hi%20Minketan%2C%20I%20would%20like%20to%20discuss%20a%20website%20or%20automation%20project." class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Helping Local Businesses Grow With <span>Fast Websites & Automation</span></h1>
+        <p>I build high-converting websites and automated inquiry workflows for gyms, clinics, and local brands—so you turn more visitors into daily customers.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Start Your Project</a>
+          <a href="https://wa.me/917858913382?text=Hi%20Minketan%2C%20I%20want%20to%20get%20more%20customers%20online." class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <div class="trust-badges">
+          <span class="badge">Mobile-First Design</span>
+          <span class="badge">WhatsApp Lead Capture</span>
+          <span class="badge">Fast Turnaround</span>
+          <span class="badge">Direct Support: +91 7858913382</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Filterable Case Studies -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Case Studies</span>
+          <h2>Websites Built for Real Local Results</h2>
+          <p>Explore sample and client-style solutions tailored for local businesses.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="gym">Gyms</button>
+          <button class="filter-btn" data-filter="local">Local Businesses</button>
+        </div>
+        <div class="grid" id="caseGrid">
+          <article class="card" data-category="gym">
+            <span class="tag">Gym</span>
+            <h3>IronCore Fitness Hub</h3>
+            <p>Modern landing page with membership plans, trainer profiles, and one-tap WhatsApp trial booking.</p>
+            <div class="meta">
+              <button class="btn btn-outline" data-modal="gym1">View Details</button>
+            </div>
+          </article>
+          <article class="card" data-category="local">
+            <span class="tag">Local Business</span>
+            <h3>RideNest Vehicle Rentals</h3>
+            <p>Full-stack vehicle booking storefront with search filters, booking management, and agency dashboard.</p>
+            <div class="meta">
+              <button class="btn btn-outline" data-modal="local1">View Details</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Services & Packages -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services & Packages</span>
+          <h2>Websites for Any Local Business + Automation Systems</h2>
+          <p>Clear packages designed to bring you leads and save hours of manual follow-up.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Starter</span>
+            <div class="price">Custom Quote</div>
+            <p>A clean, mobile-friendly business website to build trust online.</p>
+            <ul class="features">
+              <li>Responsive single-page or 3-section site</li>
+              <li>Google Maps & click-to-call integration</li>
+              <li>WhatsApp chat button (+91 7858913382 ready template)</li>
+              <li>Basic SEO setup</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Choose Starter</a>
+          </div>
+          <div class="card featured">
+            <span class="tag">Growth</span>
+            <div class="price">Most Popular</div>
+            <p>Conversion-focused website with lead capture and booking flows.</p>
+            <ul class="features">
+              <li>Everything in Starter</li>
+              <li>Custom service & case study pages</li>
+              <li>Lead form wired to email / WhatsApp</li>
+              <li>Speed optimization & analytics</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Choose Growth</a>
+          </div>
+          <div class="card">
+            <span class="tag">Local Storefront & Automation</span>
+            <div class="price">Full System</div>
+            <p>Complete online presence plus automated inquiries and follow-ups.</p>
+            <ul class="features">
+              <li>Everything in Growth</li>
+              <li>Digital catalog / menu or booking system</li>
+              <li>Automated WhatsApp & sheet lead logging</li>
+              <li>Ongoing tweaks & launch support</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Choose Automation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Process</span>
+          <h2>How We Work in 3 Simple Steps</h2>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Quick Discovery Call</h3>
+            <p>We review your business, target customers, and goals in a short call or WhatsApp chat.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Design & Build</h3>
+            <p>I build a fast, mobile-first website with clear calls-to-action and automation hooks.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Launch & Grow</h3>
+            <p>We go live, test every WhatsApp and form lead, and hand over a simple setup you control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Testimonials -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Testimonials</span>
+          <h2>What Local Business Owners Say</h2>
+          <p>Sample placeholders—replace with verified client quotes as you launch.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <p class="quote">"Our trial inquiries started coming straight to WhatsApp within days of launching the new page."</p>
+            <span class="author">— Sample Gym Owner, Local Fitness Studio</span>
+          </div>
+          <div class="card">
+            <p class="quote">"Clients can easily explore our services and reach out directly without any friction."</p>
+            <span class="author">— Sample Business Owner, Local Brand</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About -->
+    <section id="about">
+      <div class="container">
+        <div class="card about-grid">
+          <div>
+            <span class="tag">About Me</span>
+            <h2>Hi, I'm Minketan Tripathi</h2>
+            <p>I'm a Computer Science student and freelance web developer who builds clean, responsive websites and practical automation systems for local businesses. My focus is simple: fast pages, clear messaging, and effortless customer contact via WhatsApp.</p>
+            <div class="about-links">
+              <a href="https://www.linkedin.com/in/minketantripathi7858/" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/minketan22" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <div class="contact-info">
+            <div><strong>Email</strong><a href="mailto:minketantripathi7858@gmail.com">minketantripathi7858@gmail.com</a></div>
+            <div><strong>Phone / WhatsApp</strong><a href="tel:+917858913382">+91 7858913382</a></div>
+            <div><strong>Location</strong>Bihar & Haryana, India (Available Remote)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contact</span>
+          <h2>Ready to Get More Customers Online?</h2>
+          <p>Send a quick message below or chat directly on WhatsApp.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Your Name" required />
+              <input type="text" id="business" placeholder="Business Type (e.g. Gym, Clinic)" required />
+              <textarea id="message" rows="4" placeholder="Tell me what you need..." required></textarea>
+              <button type="submit" class="btn btn-primary">Send Message via WhatsApp</button>
+            </form>
+          </div>
+          <div class="card contact-info">
+            <h3>Direct Contact</h3>
+            <div><strong>WhatsApp</strong><a href="https://wa.me/917858913382" target="_blank" rel="noopener">+91 7858913382</a></div>
+            <div><strong>Call</strong><a href="tel:+917858913382">+91 7858913382</a></div>
+            <div><strong>Email</strong><a href="mailto:minketantripathi7858@gmail.com">minketantripathi7858@gmail.com</a></div>
+            <a href="https://wa.me/917858913382?text=Hi%20Minketan%2C%20I%27d%20like%20to%20discuss%20a%20website." class="btn btn-whatsapp" target="_blank" rel="noopener">Open WhatsApp Chat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">&copy; 2026 Minketan Tripathi · Built for local business growth.</div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <span class="tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <a href="https://wa.me/917858913382?text=Hi%20Minketan%2C%20I%20want%20something%20similar%20for%20my%20business." class="btn btn-whatsapp" target="_blank" rel="noopener">Ask About This Setup</a>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "917858913382";
+
+    // Filter tabs
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#caseGrid .card");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Modal details
+    const modalData = {
+      gym1: {
+        tag: "Gym Case Study",
+        title: "IronCore Fitness Hub",
+        body: "Designed to convert local visitors into trial members using clear membership tiers, transformation highlights, and direct WhatsApp trial booking."
+      },
+      local1: {
+        tag: "Local Business Case Study",
+        title: "RideNest Vehicle Rentals",
+        body: "Full-stack vehicle rental web app with search by type and location, booking management, and an agency dashboard to track vehicles and bookings."
+      }
+    };
+
+    const backdrop = document.getElementById("modalBackdrop");
+    document.querySelectorAll("[data-modal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = modalData[btn.dataset.modal];
+        if (!item) return;
+        document.getElementById("modalTag").textContent = item.tag;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalBody").textContent = item.body;
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", () => {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) {
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    // Contact form -> WhatsApp pre-filled message
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const business = document.getElementById("business").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const text = encodeURIComponent(`Hi Minketan, I'm ${name} (${business}). ${message}`);
+      window.open(`https://wa.me/${PHONE_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
